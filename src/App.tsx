@@ -6,7 +6,6 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import HobbiesPage from "./pages/HobbiesPage";
-import ContactPage from "./pages/ContactPage";
 import OtherWebsitesPage from "./pages/OtherWebsitesPage";
 
 const App: React.FC = () => {
