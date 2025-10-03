@@ -14,11 +14,9 @@ const Navigation: React.FC = () => {
   }, [location]);
 
   const navItems = [
-    { path: "/", label: "Home" },
     { path: "/about", label: "About Me" },
     { path: "/projects", label: "Projects" },
     { path: "/hobbies", label: "Hobbies" },
-    { path: "/contact", label: "Contact" },
     { path: "/other", label: "Other Websites" },
   ];
 
@@ -26,7 +24,7 @@ const Navigation: React.FC = () => {
     <nav className="navbar">
       <div className="nav-container">
         <Link to="/" className="nav-brand">
-          My Portfolio
+          Alayas Hu
         </Link>
         <button
           className="menu-toggle"

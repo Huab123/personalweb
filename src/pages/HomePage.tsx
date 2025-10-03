@@ -5,7 +5,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="page-container">
       <div className="home-hero">
-        <h1>Welcome to My Personal Website</h1>
+        <h1>Hi, I'm Alayas Hu</h1>
         <p className="home-subtitle">
           Discover my journey, projects, and passions
         </p>
@@ -20,8 +20,10 @@ const HomePage: React.FC = () => {
       </div>
       <div className="page-content">
         <p>
-          This is your homepage. Customize this content to introduce yourself
-          and make a great first impression on visitors.
+          <img
+            src="/icon.png" 
+            className="home-image"
+          /> 
         </p>
       </div>
     </div>
