@@ -45,8 +45,8 @@ const HomePage: React.FC = () => {
             Discover my journey, projects, and passions
           </p>
           <div>
-            <Link href="/about" className="cta-button">Learn About Me</Link>
-            <Link href="/projects" className="cta-button">View Projects</Link>
+            <Link to="/about" className="cta-button">Learn About Me</Link>
+            <Link to="/projects" className="cta-button">View Projects</Link>
           </div>
         </div>
         <div className="page-content">
