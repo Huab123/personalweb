@@ -23,6 +23,22 @@ html, body, #root {
 	flex: 1;
 }
 
+.container-wrapper-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; 
+}
+
+.container-wrapper-row {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem; 
+}
+
+.container-wrapper-row > .page-container {
+  flex: 1;
+}
+
 /* ---- NAVIGATION ---- */
 .navbar {
 	background: #252680;
@@ -206,7 +222,6 @@ html, body, #root {
 	background: #000;
 	color: #fff;
 	padding: 2rem 0;
-	font-family: sans-serif;
 }
 
 .container {
