@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 
 interface ViewData {
   totalViews: number;
@@ -44,8 +45,8 @@ const HomePage: React.FC = () => {
             Discover my journey, projects, and passions
           </p>
           <div>
-            <a href="/about" className="cta-button">Learn About Me</a>
-            <a href="/projects" className="cta-button">View Projects</a>
+            <Link href="/about" className="cta-button">Learn About Me</Link>
+            <Link href="/projects" className="cta-button">View Projects</Link>
           </div>
         </div>
         <div className="page-content">
