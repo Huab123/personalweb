@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 interface ViewData {
   totalViews: number;
@@ -6,14 +6,21 @@ interface ViewData {
 
 const HomePage: React.FC = () => {
   const [viewCount, setViewCount] = useState<number>(0);
-  const [sessionViews, setSessionViews] = useState<number>(1);
+  const [sessionViews, setSessionViews] = useState<number>(0);
   const [currentTime, setCurrentTime] = useState<string>(new Date().toLocaleTimeString());
+  const hasIncremented = useRef(false);
 
   const API_URL = "/api/views";
 
   useEffect(() => {
-    // Increment session views
-    setSessionViews(prev => prev + 1);
+    // Increment session views once per page load
+    if (!hasIncremented.current) {
+      const storedSessionViews = parseInt(localStorage.getItem("sessionViews") || "0", 10);
+      const newSessionViews = storedSessionViews + 1;
+      setSessionViews(newSessionViews);
+      localStorage.setItem("sessionViews", newSessionViews.toString());
+      hasIncremented.current = true;
+    }
 
     // Increment total views in the database
     fetch(API_URL, { method: "POST" })
@@ -22,10 +29,7 @@ const HomePage: React.FC = () => {
       .catch(err => console.error("Error fetching views:", err));
 
     // Update current time every second
-    const timer = setInterval(() => {
-      setCurrentTime(new Date().toLocaleTimeString());
-    }, 1000);
-
+    const timer = setInterval(() => setCurrentTime(new Date().toLocaleTimeString()), 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -73,7 +77,6 @@ const HomePage: React.FC = () => {
       </div>
 
       <style>{`
-        /* Keep all your previous CSS here */
         .view-counter-section { padding: 1rem; }
         .view-counter-title { text-align: center; font-size: 2rem; color: #9ff06f; margin-bottom: 2rem; font-weight: 600; }
         .view-counter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }

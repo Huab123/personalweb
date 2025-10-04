@@ -27,7 +27,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (error) throw error;
       res.status(200).json({ totalViews: data.count });
     } else {
-      res.status(405).end(); // Method not allowed
+      res.status(405).end();
     }
   } catch (error) {
     res.status(500).json({ error: "Something went wrong" });
