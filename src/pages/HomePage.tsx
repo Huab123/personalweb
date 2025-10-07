@@ -56,7 +56,7 @@ const HomePage: React.FC = () => {
 
       <div className="page-container">
         <div className="view-counter-section">
-          <h2 className="view-counter-title">📊 Site Analytics</h2>
+          <h2 className="view-counter-title">Site Analytics</h2>
           <div className="view-counter-grid">
             <div className="view-counter-card">
               <div className="counter-icon">👁️</div>
@@ -64,18 +64,16 @@ const HomePage: React.FC = () => {
               <div className="counter-label">Total Page Views</div>
             </div>
             <div className="view-counter-card">
-              <div className="counter-icon">🔄</div>
               <div className="counter-value">{sessionViews}</div>
               <div className="counter-label">Your Session Views</div>
             </div>
             <div className="view-counter-card">
-              <div className="counter-icon">⏰</div>
               <div className="counter-value">{currentTime}</div>
               <div className="counter-label">Current Time</div>
             </div>
           </div>
         </div>
-      </div>
+      </div> 
 
       <style>{`
         .view-counter-section { padding: 1rem; }
