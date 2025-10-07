@@ -59,7 +59,6 @@ const HomePage: React.FC = () => {
           <h2 className="view-counter-title">Site Analytics</h2>
           <div className="view-counter-grid">
             <div className="view-counter-card">
-              <div className="counter-icon">👁️</div>
               <div className="counter-value">{formatViewCount(viewCount)}</div>
               <div className="counter-label">Total Page Views</div>
             </div>
